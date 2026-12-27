@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BookNest | Your personal reading space</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">b</span><span>book<span class="brand-light">nest</span></span></a>
+    <nav><a class="active" href="#shelf">My library</a><a href="#stats">Reading stats</a></nav>
+    <button class="add-button" id="openAdd"><span>＋</span> Add a book</button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">A LITTLE SPACE FOR BIG STORIES</p>
+        <h1>Your next chapter<br><em>starts here.</em></h1>
+        <p class="hero-sub">Keep your books close, celebrate every page, and make room for your next favourite story.</p>
+        <a class="hero-link" href="#shelf">Explore my bookshelf <span>↗</span></a>
+      </div>
+      <div class="hero-art" aria-label="Illustration of a cozy reading corner">
+        <div class="sun"></div><div class="plant">✳</div>
+        <div class="book-stack"><i></i><i></i><i></i></div>
+        <div class="cup">☕</div>
+        <div class="quote-card"><span>“</span><p>There is no<br>friend as loyal<br>as a book.</p><small>— Ernest Hemingway</small></div>
+      </div>
+    </section>
+
+    <section class="stats" id="stats">
+      <div class="stat-card"><span class="stat-icon">▤</span><div><strong id="totalCount">0</strong><small>Books in library</small></div></div>
+      <div class="stat-card"><span class="stat-icon">◷</span><div><strong id="readingCount">0</strong><small>Currently reading</small></div></div>
+      <div class="stat-card"><span class="stat-icon">✦</span><div><strong id="finishedCount">0</strong><small>Books completed</small></div></div>
+      <div class="stat-card"><span class="stat-icon">♡</span><div><strong id="wishlistCount">0</strong><small>On my wishlist</small></div></div>
+    </section>
+
+    <section class="library-section" id="shelf">
+      <div class="section-heading">
+        <div><p class="eyebrow">YOUR COLLECTION</p><h2>My bookshelf</h2></div>
+        <div class="filters" role="group" aria-label="Filter books">
+          <button class="filter active" data-filter="All">All books</button>
+          <button class="filter" data-filter="Currently Reading">Reading</button>
+          <button class="filter" data-filter="Completed">Finished</button>
+          <button class="filter" data-filter="Want to Read">Wishlist</button>
+        </div>
+      </div>
+      <div class="search-container">
+    <span>🔍</span>
+    <input
+        type="text"
+        id="searchInput"
+        placeholder="Search books by title or author..."
+    >
+</div>
+      <div class="book-grid" id="bookGrid"></div>
+      <div class="empty-state" id="emptyState" hidden>
+        <div>📚</div><h3>Your bookshelf is waiting</h3><p>Add your first book and let your reading journey begin.</p>
+        <button class="add-button" id="emptyAdd">＋ Add your first book</button>
+      </div>
+    </section>
+
+    <section class="reading-note">
+      <span class="note-sparkle">✦</span>
+      <div><p class="eyebrow">A GENTLE REMINDER</p><h2>One page at a time.</h2><p>You don't have to read a thousand books. Just enjoy the one you're in.</p></div>
+      <span class="note-flower">❀</span>
+    </section>
+    <footer>Made with <span>♥</span> and a love for stories. <b>BookNest</b></footer>
+  </main>
+
+  <dialog id="bookDialog">
+    <form id="bookForm" method="dialog">
+      <div class="dialog-heading"><div><p class="eyebrow">GROW YOUR LIBRARY</p><h2>Add a new book</h2></div><button type="button" class="close-button" id="closeDialog" aria-label="Close">×</button></div>
+      <label>Book title<input id="bookTitle" type="text" placeholder="e.g. The Midnight Library" required maxlength="70"></label>
+      <label>Author<input id="bookAuthor" type="text" placeholder="e.g. Matt Haig" required maxlength="50"></label>
+      <div class="form-row">
+  <label>
+    Total pages
+    <input id="totalPages" type="number"
+           placeholder="e.g. 300" min="1" required>
+  </label>
+
+  <label>
+    Pages read
+    <input id="pagesRead" type="number"
+           placeholder="e.g. 50" min="0" value="0" required>
+  </label>
+</div>
+      <div class="form-row">
+        <label>Reading status<select id="bookStatus"><option>Want to Read</option><option>Currently Reading</option><option>Completed</option></select></label>
+        <label>Cover colour<select id="bookColor"><option value="sage">Sage</option><option value="rose">Dusty rose</option><option value="blue">Dusty blue</option><option value="gold">Golden</option><option value="plum">Plum</option></select></label>
+      </div>
+      <label>
+    Your rating
+    <select id="bookRating">
+        <option value="0">Not rated</option>
+        <option value="1">⭐ 1 Star</option>
+        <option value="2">⭐⭐ 2 Stars</option>
+        <option value="3">⭐⭐⭐ 3 Stars</option>
+        <option value="4">⭐⭐⭐⭐ 4 Stars</option>
+        <option value="5">⭐⭐⭐⭐⭐ 5 Stars</option>
+    </select>
+</label>
+      <button class="submit-button" type="submit">Add to my bookshelf</button>
+    </form>
+  </dialog>
+  <script src="script.js"></script>
+</body>
+</html>
